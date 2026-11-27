@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferretería Gedeón - Inventario</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra-superior">
+        <h2>Ferretería Gedeón</h2>
+        <button id="btnSalir" class="btn-salir">Cerrar sesión</button>
+    </header>
+
+    <main class="contenido">
+        <h3>Inventario de productos</h3>
+        <form id="formProducto" class="form-producto">
+            <h4 id="tituloForm">Agregar producto</h4>
+
+            <div class="fila-form">
+                <div>
+                    <label for="codigo">Código</label>
+                    <input type="text" id="codigo" maxlength="20" required>
+                </div>
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" maxlength="100" required>
+                </div>
+                <div>
+                    <label for="categoria">Categoría</label>
+                    <input type="text" id="categoria" maxlength="50">
+                </div>
+                <div>
+                    <label for="precio">Precio</label>
+                    <input type="number" id="precio" min="0" step="0.01" required>
+                </div>
+                <div>
+                    <label for="stock">Stock</label>
+                    <input type="number" id="stock" min="0" step="1" value="0">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-guardar" id="btnGuardar">Guardar producto</button>
+            <button type="button" class="btn-cancelar" id="btnCancelar" hidden>Cancelar</button>
+            <p id="mensajeForm" class="mensaje-form"></p>
+        </form>
+        <input type="text" id="buscador" class="buscador" placeholder="Buscar producto por nombre...">
+
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla"></tbody>
+        </table>
+
+        <p id="sinResultados" class="mensaje-vacio"></p>
+    </main>
+
+    <script src="js/inventario.js"></script>
+</body>
+</html>
