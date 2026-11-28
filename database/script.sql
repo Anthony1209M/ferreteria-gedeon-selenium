@@ -12,6 +12,7 @@ CREATE TABLE Usuarios (
 );
 GO
 
+
 CREATE TABLE Productos (
     id INT IDENTITY(1,1) PRIMARY KEY,
     codigo VARCHAR(20) NOT NULL UNIQUE,
