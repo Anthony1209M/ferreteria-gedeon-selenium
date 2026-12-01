@@ -1,0 +1,142 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-01T22:14:45.023Z",
+    "end": "2026-12-01T22:14:53.235Z",
+    "duration": 8212,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "60d91ac0-65e5-4971-88ef-1648db712f77",
+      "title": "",
+      "fullFile": "C:\\Users\\Joe\\Downloads\\Ferreteria Gedeon - Selenium\\tests\\00-humo.test.js",
+      "file": "\\tests\\00-humo.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "26adc871-ebc4-4ca8-8f0a-805ac141cd8e",
+          "title": "Prueba de humo",
+          "fullFile": "C:\\Users\\Joe\\Downloads\\Ferreteria Gedeon - Selenium\\tests\\00-humo.test.js",
+          "file": "\\tests\\00-humo.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Prueba de humo\"",
+              "fullTitle": "Prueba de humo \"before all\" hook in \"Prueba de humo\"",
+              "timedOut": false,
+              "duration": 6835,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await crearDriver();",
+              "err": {},
+              "uuid": "65c4733e-e702-4a46-8256-416b4e751c23",
+              "parentUUID": "26adc871-ebc4-4ca8-8f0a-805ac141cd8e",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Prueba de humo\"",
+              "fullTitle": "Prueba de humo \"after all\" hook in \"Prueba de humo\"",
+              "timedOut": false,
+              "duration": 432,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "e46936c0-7643-438b-8efa-623f3ebf2faf",
+              "parentUUID": "26adc871-ebc4-4ca8-8f0a-805ac141cd8e",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "abre la pagina de login",
+              "fullTitle": "Prueba de humo abre la pagina de login",
+              "timedOut": false,
+              "duration": 926,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(config.URL_BASE + '/login.html');\nconst titulo = await driver.getTitle();\nassert.ok(titulo.includes('Login'));",
+              "err": {},
+              "uuid": "ec7e3406-f9cb-4521-94a4-2fee50ac19ff",
+              "parentUUID": "26adc871-ebc4-4ca8-8f0a-805ac141cd8e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ec7e3406-f9cb-4521-94a4-2fee50ac19ff"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 926,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 30000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "12.0.3"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": true,
+        "reportFilename": "reporte",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reportes",
+        "reportFilename": "reporte",
+        "quiet": "true"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
