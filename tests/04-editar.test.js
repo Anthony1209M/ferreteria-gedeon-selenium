@@ -74,4 +74,17 @@ describe('FG-05 Editar un producto', function () {
         await esperarCeldaFila(driver, base.codigo, 3, '777');
     });
 
+        it('FG-05 negativa: editar un producto con el codigo de otro muestra el aviso y no guarda', async function () {
+        await editarProducto(driver, base.codigo);
+
+        await llenarFormulario(driver, { codigo: otro.codigo });
+        await guardarFormulario(driver);
+
+        const mensaje = await esperarMensaje(driver, 'mensajeForm');
+        assert.ok(mensaje.includes('Ya existe un producto'));
+
+        const clase = await driver.findElement(By.id('mensajeForm')).getAttribute('class');
+        assert.ok(clase.includes('error'));
+    });
+
 });
