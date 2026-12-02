@@ -33,4 +33,26 @@ describe('FG-02 Iniciar sesión', function () {
         assert.ok(url.includes('/inventario'));
     });
 
+        it('FG-02 negativa: con clave incorrecta muestra el mensaje de error', async function () {
+        await iniciarSesion(driver, config.USUARIO, 'clave-mala');
+
+        const mensaje = await esperarMensaje(driver);
+        assert.ok(mensaje.includes('incorrectos'));
+
+        const url = await driver.getCurrentUrl();
+        assert.ok(url.includes('login.html'));
+    });
+
+    it('FG-02 limites: un usuario de 60 caracteres es rechazado', async function () {
+        // la columna usuario de la base solo acepta 50
+        const usuarioLargo = 'a'.repeat(60);
+        await iniciarSesion(driver, usuarioLargo, config.CLAVE);
+
+        const mensaje = await esperarMensaje(driver);
+        assert.ok(mensaje.includes('incorrectos'));
+
+        const url = await driver.getCurrentUrl();
+        assert.ok(url.includes('login.html'));
+    });
+
 });
