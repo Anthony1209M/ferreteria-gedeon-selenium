@@ -41,4 +41,13 @@ describe('FG-07 Cerrar sesión y proteger el inventario', function () {
         assert.ok(url.includes('login.html'));
     });
 
+    it('FG-07 negativa: entrar a /inventario sin sesion manda al login', async function () {
+    await driver.get(config.URL_BASE + '/inventario');
+    await driver.wait(until.urlContains('login.html'), 5000);
+
+    const url = await driver.getCurrentUrl();
+    assert.ok(url.includes('login.html'));
+    assert.ok(!url.includes('/inventario'));
+    });
+
 });
