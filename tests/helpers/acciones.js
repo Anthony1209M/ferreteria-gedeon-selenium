@@ -107,6 +107,34 @@ async function esperarFilaConCodigo(driver, codigo) {
     }, 5000);
 }
 
+// ruta para encontrar la fila de la tabla que tiene ese codigo
+function xpathFila(codigo) {
+    return "//tbody[@id='cuerpoTabla']/tr[td[1]='" + codigo + "']";
+}
+
+// le da al boton Editar de la fila y espera a que el formulario cambie de modo
+async function editarProducto(driver, codigo) {
+    const fila = await driver.wait(until.elementLocated(By.xpath(xpathFila(codigo))), 5000);
+    await fila.findElement(By.css('.btn-editar')).click();
+
+    await driver.wait(async () => {
+        const titulo = await driver.findElement(By.id('tituloForm')).getText();
+        return titulo === 'Editar producto';
+    }, 5000);
+}
+
+// espera a que una celda de la fila tenga cierto valor
+// indices: 0 codigo, 1 nombre, 2 categoria, 3 precio, 4 stock
+async function esperarCeldaFila(driver, codigo, indice, valor) {
+    await driver.wait(async () => {
+        const filas = await driver.findElements(By.xpath(xpathFila(codigo)));
+        if (filas.length === 0) return false;
+
+        const celdas = await filas[0].findElements(By.css('td'));
+        return (await celdas[indice].getText()) === String(valor);
+    }, 5000);
+}
+
 module.exports = {
     abrirLogin,
     iniciarSesion,
@@ -120,5 +148,7 @@ module.exports = {
     borrarProductoApi,
     llenarFormulario,
     guardarFormulario,
-    esperarFilaConCodigo
+    esperarFilaConCodigo,
+    editarProducto,
+    esperarCeldaFila
 };
