@@ -82,6 +82,31 @@ async function borrarProductoApi(driver, codigo) {
     }, codigo);
 }
 
+// llena los campos del formulario de producto (solo los que le pases)
+async function llenarFormulario(driver, datos) {
+    const campos = ['codigo', 'nombre', 'categoria', 'precio', 'stock'];
+
+    for (const campo of campos) {
+        if (datos[campo] === undefined) continue;
+
+        const input = await driver.findElement(By.id(campo));
+        await input.clear();
+        await input.sendKeys(String(datos[campo]));
+    }
+}
+
+async function guardarFormulario(driver) {
+    await driver.findElement(By.id('btnGuardar')).click();
+}
+
+// espera a que la tabla muestre una fila con ese codigo
+async function esperarFilaConCodigo(driver, codigo) {
+    await driver.wait(async () => {
+        const texto = await driver.findElement(By.id('cuerpoTabla')).getText();
+        return texto.includes(codigo);
+    }, 5000);
+}
+
 module.exports = {
     abrirLogin,
     iniciarSesion,
@@ -92,5 +117,8 @@ module.exports = {
     esperarCantidadFilas,
     buscar,
     crearProductoApi,
-    borrarProductoApi
+    borrarProductoApi,
+    llenarFormulario,
+    guardarFormulario,
+    esperarFilaConCodigo
 };
