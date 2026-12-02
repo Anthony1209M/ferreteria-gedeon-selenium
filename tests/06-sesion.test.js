@@ -50,4 +50,15 @@ describe('FG-07 Cerrar sesión y proteger el inventario', function () {
     assert.ok(!url.includes('/inventario'));
     });
 
+    it('FG-07 limites: la api de productos responde 200 con sesion y 401 justo despues de cerrarla', async function () {
+    await entrarAlInventario(driver);
+    await esperarFilas(driver);
+
+    assert.strictEqual(await estadoApiProductos(driver), 200);
+
+    await cerrarSesion(driver);
+
+    assert.strictEqual(await estadoApiProductos(driver), 401);
+    });
+
 });
