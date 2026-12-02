@@ -87,4 +87,15 @@ describe('FG-05 Editar un producto', function () {
         assert.ok(clase.includes('error'));
     });
 
+        it('FG-05 limites: un stock en 0 se guarda y la tabla lo muestra', async function () {
+        await editarProducto(driver, base.codigo);
+
+        await llenarFormulario(driver, { stock: '0' });
+        await guardarFormulario(driver);
+
+        const mensaje = await esperarMensaje(driver, 'mensajeForm');
+        assert.ok(mensaje.includes('Producto actualizado'));
+
+        await esperarCeldaFila(driver, base.codigo, 4, '0');
+    });
 });
