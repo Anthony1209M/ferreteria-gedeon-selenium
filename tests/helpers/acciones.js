@@ -1,4 +1,4 @@
-const { By } = require('selenium-webdriver');
+const { By, until } = require('selenium-webdriver');
 const config = require('../config');
 
 // abre el login y borra las cookies para empezar sin sesion
@@ -27,4 +27,70 @@ async function esperarMensaje(driver, id) {
     return elemento.getText();
 }
 
-module.exports = { abrirLogin, iniciarSesion, esperarMensaje };
+// entra con el admin y espera a estar dentro del inventario
+async function entrarAlInventario(driver) {
+    await abrirLogin(driver);
+    await iniciarSesion(driver, config.USUARIO, config.CLAVE);
+    await driver.wait(until.urlContains('/inventario'), 5000);
+}
+
+// espera a que la tabla tenga al menos una fila cargada
+async function esperarFilas(driver) {
+    await driver.wait(async () => {
+        const filas = await driver.findElements(By.css('#cuerpoTabla tr'));
+        return filas.length > 0;
+    }, 5000);
+}
+
+async function contarFilas(driver) {
+    const filas = await driver.findElements(By.css('#cuerpoTabla tr'));
+    return filas.length;
+}
+
+async function esperarCantidadFilas(driver, cantidad) {
+    await driver.wait(async () => (await contarFilas(driver)) === cantidad, 5000);
+}
+
+async function buscar(driver, texto) {
+    const campo = await driver.findElement(By.id('buscador'));
+    await campo.clear();
+    await campo.sendKeys(texto);
+}
+
+// crea un producto de prueba llamando a la api desde el navegador (ya con sesion)
+async function crearProductoApi(driver, producto) {
+    return driver.executeAsyncScript(function (prod, callback) {
+        fetch('/api/productos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(prod)
+        }).then(function (r) { callback(r.status); });
+    }, producto);
+}
+
+// borra un producto de prueba buscandolo por su codigo
+async function borrarProductoApi(driver, codigo) {
+    return driver.executeAsyncScript(function (cod, callback) {
+        fetch('/api/productos')
+            .then(function (r) { return r.json(); })
+            .then(function (lista) {
+                const p = lista.find(function (x) { return x.codigo === cod; });
+                if (!p) { return callback(404); }
+                return fetch('/api/productos/' + p.id, { method: 'DELETE' })
+                    .then(function (r) { callback(r.status); });
+            });
+    }, codigo);
+}
+
+module.exports = {
+    abrirLogin,
+    iniciarSesion,
+    esperarMensaje,
+    entrarAlInventario,
+    esperarFilas,
+    contarFilas,
+    esperarCantidadFilas,
+    buscar,
+    crearProductoApi,
+    borrarProductoApi
+};
