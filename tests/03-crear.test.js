@@ -92,4 +92,29 @@ describe('FG-04 Agregar un producto nuevo', function () {
     assert.ok(clase.includes('error'));
     });
 
+        it('FG-04 limites: un codigo de 20 caracteres se guarda y el caracter 21 no se acepta', async function () {
+        // 3 + 13 + 4 = 20 caracteres justos
+        const codigo20 = 'LIM' + Date.now() + 'XXXX';
+        const codigo21 = codigo20 + 'Z';
+        creados.push(codigo20);
+
+        await llenarFormulario(driver, {
+            codigo: codigo21,
+            nombre: 'Producto limite ' + sufijo,
+            precio: '99.99'
+        });
+
+        // el campo tiene maxlength=20, asi que la Z sobrante no entra
+        const valorCampo = await driver.findElement(By.id('codigo')).getAttribute('value');
+        assert.strictEqual(valorCampo.length, 20);
+        assert.strictEqual(valorCampo, codigo20);
+
+        await guardarFormulario(driver);
+
+        const mensaje = await esperarMensaje(driver, 'mensajeForm');
+        assert.ok(mensaje.includes('Producto guardado'));
+
+        await esperarFilaConCodigo(driver, codigo20);
+    });
+
 });
