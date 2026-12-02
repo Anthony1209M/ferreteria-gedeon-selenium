@@ -1,4 +1,5 @@
 const assert = require('assert');
+const { By } = require('selenium-webdriver');
 const { crearDriver } = require('./helpers/driver');
 const { tomarCaptura } = require('./helpers/capturas');
 const {
@@ -9,7 +10,8 @@ const {
     clickEliminar,
     esperarAlerta,
     esperarSinFila,
-    existeFila
+    existeFila,
+    editarProducto
 } = require('./helpers/acciones');
 const config = require('./config');
 
@@ -92,6 +94,22 @@ describe('FG-06 Eliminar un producto', function () {
         await driver.sleep(800);
 
         assert.strictEqual(await existeFila(driver, paraCancelar.codigo), true);
+    });
+
+        it('FG-06 limites: eliminar el producto que se esta editando deja el formulario limpio en modo agregar', async function () {
+        await editarProducto(driver, paraEditar.codigo);
+
+        await clickEliminar(driver, paraEditar.codigo);
+        const alerta = await esperarAlerta(driver);
+        await alerta.accept();
+
+        await esperarSinFila(driver, paraEditar.codigo);
+
+        const titulo = await driver.findElement(By.id('tituloForm')).getText();
+        assert.strictEqual(titulo, 'Agregar producto');
+
+        const codigoCampo = await driver.findElement(By.id('codigo')).getAttribute('value');
+        assert.strictEqual(codigoCampo, '');
     });
 
 });
