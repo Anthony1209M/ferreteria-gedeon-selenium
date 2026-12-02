@@ -64,4 +64,32 @@ describe('FG-04 Agregar un producto nuevo', function () {
         assert.ok(tabla.includes(nombre));
     });
 
+    it('FG-04 negativa: un codigo que ya existe muestra el aviso y no se guarda', async function () {
+    const codigo = 'DUP-' + sufijo;
+    creados.push(codigo);
+
+    // primero dejo un producto ya creado con ese codigo
+    await crearProductoApi(driver, {
+        codigo: codigo,
+        nombre: 'Producto original ' + sufijo,
+        categoria: 'Pruebas',
+        precio: 100,
+        stock: 1
+    });
+
+    // y luego intento guardar otro con el mismo codigo desde el formulario
+    await llenarFormulario(driver, {
+        codigo: codigo,
+        nombre: 'Producto repetido ' + sufijo,
+        precio: '200'
+        });
+        await guardarFormulario(driver);
+
+    const mensaje = await esperarMensaje(driver, 'mensajeForm');
+    assert.ok(mensaje.includes('Ya existe un producto'));
+
+    const clase = await driver.findElement(By.id('mensajeForm')).getAttribute('class');
+    assert.ok(clase.includes('error'));
+    });
+
 });
