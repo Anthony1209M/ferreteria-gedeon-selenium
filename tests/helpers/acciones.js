@@ -160,6 +160,19 @@ async function existeFila(driver, codigo) {
     return filas.length > 0;
 }
 
+// le da al boton Cerrar sesion y espera a volver al login
+async function cerrarSesion(driver) {
+    await driver.findElement(By.id('btnSalir')).click();
+    await driver.wait(until.urlContains('login.html'), 5000);
+}
+
+// pide la lista de productos a la api y devuelve solo el codigo http (200, 401, etc)
+async function estadoApiProductos(driver) {
+    return driver.executeAsyncScript(function (callback) {
+        fetch('/api/productos').then(function (r) { callback(r.status); });
+    });
+}
+
 module.exports = {
     abrirLogin,
     iniciarSesion,
@@ -179,5 +192,7 @@ module.exports = {
     clickEliminar,
     esperarAlerta,
     esperarSinFila,
-    existeFila
+    existeFila,
+    cerrarSesion,
+    estadoApiProductos
 };
