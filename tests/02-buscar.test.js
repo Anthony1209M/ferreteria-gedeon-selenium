@@ -60,4 +60,12 @@ describe('FG-03 Ver y buscar productos', function () {
         assert.ok(texto.includes(producto.nombre));
     });
 
+        it('FG-03 negativa: buscar algo que no existe muestra que no hay productos', async function () {
+        await buscar(driver, 'zzzzzz');
+
+        const mensaje = await esperarMensaje(driver, 'sinResultados');
+        assert.ok(mensaje.includes('No hay productos'));
+        assert.strictEqual(await contarFilas(driver), 0);
+    });
+
 });
