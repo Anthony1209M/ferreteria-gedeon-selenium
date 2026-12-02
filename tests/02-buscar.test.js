@@ -68,4 +68,12 @@ describe('FG-03 Ver y buscar productos', function () {
         assert.strictEqual(await contarFilas(driver), 0);
     });
 
+        it('FG-03 limites: buscar en mayusculas da el mismo resultado que en minusculas', async function () {
+        await buscar(driver, producto.nombre.toUpperCase());
+        await esperarCantidadFilas(driver, 1);
+
+        const texto = await driver.findElement(By.css('#cuerpoTabla tr')).getText();
+        assert.ok(texto.includes(producto.codigo));
+    });
+
 });
