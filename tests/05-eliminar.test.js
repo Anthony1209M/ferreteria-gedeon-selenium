@@ -8,7 +8,8 @@ const {
     borrarProductoApi,
     clickEliminar,
     esperarAlerta,
-    esperarSinFila
+    esperarSinFila,
+    existeFila
 } = require('./helpers/acciones');
 const config = require('./config');
 
@@ -79,6 +80,18 @@ describe('FG-06 Eliminar un producto', function () {
         await alerta.accept();
 
         await esperarSinFila(driver, paraEliminar.codigo);
+    });
+
+        it('FG-06 negativa: al cancelar el aviso el producto sigue en la tabla', async function () {
+        await clickEliminar(driver, paraCancelar.codigo);
+
+        const alerta = await esperarAlerta(driver);
+        await alerta.dismiss();
+
+        // espero un momento por si el sistema borrara algo por error
+        await driver.sleep(800);
+
+        assert.strictEqual(await existeFila(driver, paraCancelar.codigo), true);
     });
 
 });
