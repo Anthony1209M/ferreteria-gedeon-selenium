@@ -135,6 +135,31 @@ async function esperarCeldaFila(driver, codigo, indice, valor) {
     }, 5000);
 }
 
+// le da al boton Eliminar de la fila (sale el aviso de confirmacion del navegador)
+async function clickEliminar(driver, codigo) {
+    const fila = await driver.wait(until.elementLocated(By.xpath(xpathFila(codigo))), 5000);
+    await fila.findElement(By.css('.btn-eliminar')).click();
+}
+
+// espera a que salga el aviso y lo devuelve para aceptarlo o cancelarlo
+async function esperarAlerta(driver) {
+    await driver.wait(until.alertIsPresent(), 5000);
+    return driver.switchTo().alert();
+}
+
+// espera a que ya no exista ninguna fila con ese codigo
+async function esperarSinFila(driver, codigo) {
+    await driver.wait(async () => {
+        const filas = await driver.findElements(By.xpath(xpathFila(codigo)));
+        return filas.length === 0;
+    }, 5000);
+}
+
+async function existeFila(driver, codigo) {
+    const filas = await driver.findElements(By.xpath(xpathFila(codigo)));
+    return filas.length > 0;
+}
+
 module.exports = {
     abrirLogin,
     iniciarSesion,
@@ -150,5 +175,9 @@ module.exports = {
     guardarFormulario,
     esperarFilaConCodigo,
     editarProducto,
-    esperarCeldaFila
+    esperarCeldaFila,
+    clickEliminar,
+    esperarAlerta,
+    esperarSinFila,
+    existeFila
 };
